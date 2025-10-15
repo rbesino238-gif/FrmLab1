@@ -12,9 +12,17 @@ namespace FrmLab1
 {
     public partial class FrmFileName : Form
     {
+        public static string SetFileName;
+
         public FrmFileName()
         {
             InitializeComponent();
+        }
+
+        private void Okay_Click(object sender, EventArgs e)
+        {
+            SetFileName = EnterFileName.Text + ".txt";
+            this.Close();
         }
     }
 }
