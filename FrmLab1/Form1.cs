@@ -21,16 +21,22 @@ namespace FrmLab1
         private void Create_Click(object sender, EventArgs e)
         {
             FrmFileName frmFileName = new FrmFileName();
-            frmFileName.ShowDialog();
+            frmFileName.ShowDialog();           
+
 
             string getInput = TextBox.Text;
 
-            string docPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            string relativePath = @"..\..\Besino, Russel Neil lab Stream";
+            string docPath = Path.GetFullPath(relativePath);
 
             using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, FrmFileName.SetFileName)))
             {
-                outputFile.WriteLine(getInput); Console.WriteLine(getInput);
+                outputFile.WriteLine(getInput);
+                Console.WriteLine(getInput);
+                outputFile.Close();
             }
+
+            
 
         }
     }

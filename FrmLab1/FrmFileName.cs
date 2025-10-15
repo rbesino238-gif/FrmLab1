@@ -23,6 +23,10 @@ namespace FrmLab1
         {
             SetFileName = EnterFileName.Text + ".txt";
             this.Close();
+
+            FrmRegistration frmRegistration = new FrmRegistration();
+            frmRegistration.ShowDialog();
+           
         }
     }
 }
